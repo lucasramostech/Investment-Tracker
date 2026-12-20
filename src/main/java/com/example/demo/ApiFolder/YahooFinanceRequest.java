@@ -24,7 +24,6 @@ public class YahooFinanceRequest {
     
     public BigDecimal puxarDadosYahooFinance(String ticker) {
         String simbolo = ticker.trim().toUpperCase(Locale.ROOT);
-        String tickerYahoo = simbolo.endsWith(".SA") ? simbolo : simbolo + ".SA";
 
         System.out.println("\n=================== YAHOO FINANCE ===================");
         System.out.println("Ticker: " + simbolo);
@@ -36,7 +35,7 @@ public class YahooFinanceRequest {
                     .queryParam("range", "1d")
                     .queryParam("interval", "1m")
                     .encode()
-                    .buildAndExpand(tickerYahoo)
+                    .buildAndExpand(simbolo)
                     .toUri();
 
             HttpHeaders headers = new HttpHeaders();
