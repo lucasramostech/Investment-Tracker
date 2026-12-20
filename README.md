@@ -13,7 +13,7 @@ para acompanhar ações brasileiras, ações americanas e criptomoedas.
 
 ## Versão 0.6
 
-A versão 0.6 mantém a integração com Twelve Data, Brapi e CoinGecko, a
+A versão 0.6 mantém a integração com Twelve Data, Yahoo Finance e CoinGecko, a
 persistência de cotações no PostgreSQL e o cadastro inicial de usuários.
 Também adiciona a estrutura de domínio para carteiras de investimento e suas
 posições.
@@ -45,13 +45,13 @@ posições.
 - Spring Data JPA;
 - Twelve Data;
 - CoinGecko;
-- Brapi.
+- Yahoo Finance.
 
 ## APIs utilizadas
 
 - Twelve Data;
 - CoinGecko;
-- Brapi.
+- Yahoo Finance.
 
 
 ## Como executar
@@ -79,7 +79,7 @@ demo/
     ├── main/
     │   ├── java/com/example/demo/
     │   │   ├── ApiFolder/
-    │   │   │   ├── BrapiRequest.java
+    │   │   │   ├── YahooFinanceRequest.java
     │   │   │   ├── CoinGeckoRequest.java
     │   │   │   └── TwelveDataRequest.java
     │   │   ├── Configs/
@@ -107,7 +107,7 @@ demo/
     │   │   │           ├── DadosLotes.java
     │   │   │           └── SalvarDados.java
     │   │   ├── Scheduleds/
-    │   │   │   ├── ScheduledBrapi.java
+    │   │   │   ├── ScheduledYahooFinance.java
     │   │   │   ├── ScheduledGecko.java
     │   │   │   └── ScheduledTwelve.java
     │   │   └── DemoApplication.java
