@@ -4,6 +4,14 @@ package com.example.demo;
 import org.junit.jupiter.api.Test;
 import com.example.demo.Services.Auth.RegisterService;
 import com.example.demo.Controllers.PortController;
+import com.example.demo.DTO.RegisterRequest;
+
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
@@ -29,16 +37,29 @@ public class EndpointApiTest {
     }
 
     // JSOn para teste do endpoint
-    private final String validRequestJson = "{ \"username\": \"test@example.com\", 
-    \\\"password\\\": \"password123\", \\\"confirmPassword\\\": \"password123\" }";
+    private final String validRequestJson = """
+        {
+          "username": "test@example.com",
+          "password": "password123",
+          "confirmPassword": "password123"
+        }
+        """;
 
     // Request HTTP para o endpoint
+    @Test
+    public void testRegisterEndpointCodigo201() throws Exception {
     mockMvc.perform(post("/register")
                 .contentType("application/json")
                 .content(validRequestJson))
                 .andExpect(status().isCreated())
                 .andExpect(content().string("Usuário criado"));
+
+    // Verificar controller
+        verify(registerService, times(1)).register(any(RegisterRequest.class));
     }
+
+    
+
     
 
 
