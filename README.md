@@ -11,12 +11,13 @@ apoiar o acompanhamento e a tomada de decisões.
 O projeto consulta cotações por meio de APIs externas e está sendo estruturado
 para acompanhar ações brasileiras, ações americanas e criptomoedas.
 
-## Versão 0.61
+## Versão 0.62
 
-A versão 0.61 mantém a integração com Twelve Data, Yahoo Finance e CoinGecko, a
+A versão 0.62 mantém a integração com Twelve Data, Yahoo Finance e CoinGecko, a
 persistência de cotações no PostgreSQL e o cadastro inicial de usuários.
 Também adiciona a estrutura de domínio para carteiras de investimento e suas
-posições.
+posições, além de um teste automatizado para o endpoint de cadastro
+`POST /register`.
 
 ### Funcionalidades e estrutura adicionadas
 
@@ -32,6 +33,8 @@ posições.
 - O cadastro de usuários permanece disponível pelo endpoint `POST /register`,
   com validação dos dados e senha armazenada usando BCrypt;
 - Há testes unitários para validação de email e senha em `RegisterTests`;
+- `EndpointApiTest` verifica se `POST /register` responde com `201 Created`,
+  retorna a mensagem esperada e chama o serviço de cadastro;
 - As cotações continuam sendo consultadas pelos agendadores e salvas no banco
   por meio do serviço `SalvarDados`.
 
@@ -116,6 +119,7 @@ demo/
     │       └── application.properties
     └── test/
         └── java/com/example/demo/
+            ├── EndpointApiTest.java
             ├── RegisterTests.java
             └── DemoApplicationTests.java
 ```
