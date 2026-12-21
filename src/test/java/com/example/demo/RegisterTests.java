@@ -4,36 +4,43 @@ package com.example.demo;
 import org.junit.jupiter.api.Test;
 import com.example.demo.Services.Auth.RegisterAutentication;
 
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 // Classe de testes para validação de email e senha
 public class RegisterTests {
 
-   // Função que valida email e testa
-   @Test
-   public void testEmailisValid() {
+    // Função que valida email e testa
+    @Test
+    public void testEmailisValid() {
         RegisterAutentication registerAutentication = new RegisterAutentication();
-        assert registerAutentication.emailValido("lucaslgm@gmail.com");
-        assert registerAutentication.emailValido("nome.sobrenome+teste@exemplo.com");
-        assert registerAutentication.emailValido("usuario@exemplo.com.br");
-        assert !registerAutentication.emailValido("lucaslgm@gmail");
-        assert !registerAutentication.emailValido("lucaslgm.com");
-        assert !registerAutentication.emailValido("usuario@");
-        assert !registerAutentication.emailValido("");
-        assert !registerAutentication.emailValido(null);
-   }
+        assertTrue(registerAutentication.emailValido("lucaslgm@gmail.com"));
+        assertTrue(registerAutentication.emailValido("nome.sobrenome+teste@exemplo.com"));
+        assertTrue(registerAutentication.emailValido("usuario@exemplo.com.br"));
+        assertFalse(registerAutentication.emailValido("lucaslgm@gmail"));
+        assertFalse(registerAutentication.emailValido("lucaslgm.com"));
+        assertFalse(registerAutentication.emailValido("usuario@"));
+        assertFalse(registerAutentication.emailValido("@exemplo.com"));
+        assertFalse(registerAutentication.emailValido("usu ario@exemplo.com"));
+        assertFalse(registerAutentication.emailValido("usuario@@exemplo.com"));
+        assertFalse(registerAutentication.emailValido(""));
+        assertFalse(registerAutentication.emailValido(null));
+    }
 
     // Função que valida senha e testa
-
     @Test
     public void testSenhaisValid() {
         RegisterAutentication registerAutentication = new RegisterAutentication();
-        assert registerAutentication.senhaValida("Senha123!");
-        assert registerAutentication.senhaValida("Abcdef1!");
-        assert !registerAutentication.senhaValida("senha123");
-        assert !registerAutentication.senhaValida("senha123!");
-        assert !registerAutentication.senhaValida("Senha123");
-        assert !registerAutentication.senhaValida("Senha!!!");
-        assert !registerAutentication.senhaValida("Ab1!");
-        assert !registerAutentication.senhaValida(null);
+        assertTrue(registerAutentication.senhaValida("Senha123!"));
+        assertTrue(registerAutentication.senhaValida("Abcdef1!"));
+        assertFalse(registerAutentication.senhaValida("senha123"));
+        assertFalse(registerAutentication.senhaValida("senha123!"));
+        assertFalse(registerAutentication.senhaValida("SENHA123!"));
+        assertFalse(registerAutentication.senhaValida("Senha123"));
+        assertFalse(registerAutentication.senhaValida("Senha!!!"));
+        assertFalse(registerAutentication.senhaValida("Ab1!"));
+        assertFalse(registerAutentication.senhaValida("Abcde1!"));
+        assertFalse(registerAutentication.senhaValida(""));
+        assertFalse(registerAutentication.senhaValida(null));
     }
 }

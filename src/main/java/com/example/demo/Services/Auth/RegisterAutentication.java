@@ -10,8 +10,8 @@ public class RegisterAutentication {
     // Email: texto + @ + texto + .com (aceita .com.br)
     private static final String emailRegex = "^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\\.com(\\.br)?$";
 
-    // Senha: 8+ caracteres, 1 maiúscula, 1 número, 1 especial
-    private static final String senhaRegex = "^(?=.*[A-Z])(?=.*\\d)(?=.*[^A-Za-z0-9]).{8,}$";
+    // Senha: 8+ caracteres, 1 maiúscula, 1 minúscula, 1 número, 1 especial
+    private static final String senhaRegex = "^(?=.*[A-Z])(?=.*[a-z])(?=.*\\d)(?=.*[^A-Za-z0-9]).{8,}$";
 
     // função verifica email is valid
     public boolean emailValido(String email) {
